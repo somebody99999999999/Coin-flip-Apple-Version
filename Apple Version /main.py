@@ -1,40 +1,22 @@
 import os
 import time
 import random
-
-# Imports that are needed for people not typeing during slowTyping becuase it can and might will break the game
 import sys
 import termios
 import tty
-import select
+
 
 # Just removes the dumb text that just appears at the top of the terminal
-os.system('cls' if os.name == 'nt' else 'clear')
-
-
-# Where I planned out how it would look
-# ==========================================
-#             COIN FLIP: JACKPOT
-# ==========================================
-
-
-# Makes it so that they can't type during the slowTypeing so the game don't break and the rest after the def is everything it NEEDS for a apple computer to work
-
-def clearKeyboard():
-
-    while select.select([sys.stdin], [], [], 0)[0]:
-        sys.stdin.read(1)
-oldSettings = termios.tcgetattr(sys.stdin)
-
-try:
-    tty.setcbreak(sys.stdin.fileno())
-
-finally:
-    termios.tcsetattr(sys.stdin, termios.TCSADRAIN, oldSettings)
-
-
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
+
+clear_screen()
+
+
+# Makes it so that they can't type during the slowTypeing so the game doesn't break
+def clearKeyboard():
+    if sys.stdin.isatty():
+        termios.tcflush(sys.stdin.fileno(), termios.TCIFLUSH)
 
 
 # Displays text one character at a time.
@@ -43,6 +25,42 @@ def slowTyping(text, delay=0.03):
         print(char, end='', flush=True)
         time.sleep(delay)
 
+
+# Stops keys pressed during the animation from showing up or affecting the next input.
+def slowTypingBlocked(text, delay=0.03):
+    if not sys.stdin.isatty():
+        slowTyping(text, delay)
+        return
+
+    # Saves the terminal settings so they can be restored when the animation ends.
+    fd = sys.stdin.fileno()
+    old_settings = termios.tcgetattr(fd)
+
+    try:
+        # Switchs back to slowTyping Here
+        tty.setcbreak(fd)
+
+          
+        new_settings = termios.tcgetattr(fd)
+        new_settings[3] &= ~termios.ECHO
+        termios.tcsetattr(fd, termios.TCSANOW, new_settings)
+
+        # Gets rid of anything that was typed before slowTyping starts
+        termios.tcflush(fd,termios.TCIFLUSH)
+        slowTyping(text, delay)
+
+
+    finally:
+        termios.tcflush(fd, termios.TCIFLUSH)
+
+        # Restores the terminal back to how it was before input was blocked
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+
+
+# Where I planned out how it would look
+# ==========================================
+#             COIN FLIP: JACKPOT
+# ==========================================
 
 # ==========================================
 #     How the coin looks on both sides
@@ -73,15 +91,15 @@ def show_coin(side):
 
 clearKeyboard()
 clear_screen()
-slowTyping("-------------------------------------\n", 0.02)
-slowTyping("       Coin Flip: Jackpot\n", 0.04)
-slowTyping("-------------------------------------\n", 0.02)
-slowTyping("           .-------.\n")
-slowTyping("          /         \\\n")
-slowTyping("         |  HEADS    |\n")
-slowTyping("         |  or TAILS |\n")
-slowTyping("          \\         /\n")
-slowTyping("           '-------'\n\n")
+slowTypingBlocked("-------------------------------------\n", 0.02)
+slowTypingBlocked("       Coin Flip: Jackpot\n", 0.04)
+slowTypingBlocked("-------------------------------------\n", 0.02)
+slowTypingBlocked("           .-------.\n")
+slowTypingBlocked("          /         \\\n")
+slowTypingBlocked("         |  HEADS    |\n")
+slowTypingBlocked("         |  or TAILS |\n")
+slowTypingBlocked("          \\         /\n")
+slowTypingBlocked("           '-------'\n\n")
 
 
 clearKeyboard()
@@ -96,12 +114,12 @@ if choice == 'Start':
 
     clear_screen()
 
-    slowTyping("Beginning the game...", 0.05)
+    slowTypingBlocked("Beginning the game...", 0.05)
     time.sleep(1)
     clear_screen()
 
     # Player statistics - stats
-    coins = 1000
+    coins = 0
     total_flips = 0
     heads_count = 0
     tails_count = 0
@@ -189,8 +207,8 @@ if choice == 'Start':
             clearKeyboard()
 
             # Controls how fast the text goes by in the terminal - the 0.20 and beyond
-            slowTyping("Flipping the coin now", 0.10)
-            slowTyping("...\n\n", 0.25)
+            slowTypingBlocked("Flipping the coin now", 0.10)
+            slowTypingBlocked("...\n\n", 0.25)
             clearKeyboard()
 
             # Choose heads or tails randomly.
@@ -372,15 +390,15 @@ if choice == 'Start':
 
             clear_screen()
             clear_screen()
-            slowTyping("The coin stops spinning...\n\n", 0.04)
-            slowTyping("\nThanks for playing Jackpot!\n", 0.04)
+            slowTypingBlocked("The coin stops spinning...\n\n", 0.04)
+            slowTypingBlocked("\nThanks for playing Jackpot!\n", 0.04)
 
             time.sleep(1.60)
             clear_screen()
             clear_screen()
 
-            slowTyping("\nIf you wish to play again\n\n", 0.04)
-            slowTyping("\nPress the up arrow and the return/enter button's one after another\n\n\n", 0.04)
+            slowTypingBlocked("\nIf you wish to play again\n\n", 0.04)
+            slowTypingBlocked("\nPress the up arrow and the return/enter button's one after another\n\n\n", 0.04)
             
             # Just stops the main game from running
             running = False
@@ -403,46 +421,46 @@ elif choice == 'Credits':
 
     clearKeyboard()
     clear_screen()
-    slowTyping("-----------\n", delay=0.05)
-    slowTyping("  Credits", delay=0.1)
-    slowTyping("\n-----------\n", delay=0.05)
-    slowTyping("\nDeveloper - Eduardo R.\n", delay=0.05)
-    slowTyping("\nPast names - LUCKY STREAK\n\n", delay=0.05)
+    slowTypingBlocked("-----------\n", delay=0.05)
+    slowTypingBlocked("  Credits", delay=0.1)
+    slowTypingBlocked("\n-----------\n", delay=0.05)
+    slowTypingBlocked("\nDeveloper - Eduardo R.\n", delay=0.05)
+    slowTypingBlocked("\nPast names - LUCKY STREAK\n\n", delay=0.05)
     time.sleep(3.5)
     clear_screen()
 
-    slowTyping("\nBut wait there's more...")
+    slowTypingBlocked("\nBut wait there's more...")
     time.sleep(3)
     clear_screen()
     clear_screen()
 
-    slowTyping("-----------\n", delay=0.05)
-    slowTyping("  Credits", delay=0.1)
-    slowTyping("\n-----------\n", delay=0.05)
+    slowTypingBlocked("-----------\n", delay=0.05)
+    slowTypingBlocked("  Credits", delay=0.1)
+    slowTypingBlocked("\n-----------\n", delay=0.05)
 
-    slowTyping("\nI had gotten the inspiration for this project\n\n")
+    slowTypingBlocked("\nI had gotten the inspiration for this project\n\n")
     time.sleep(2)
 
-    slowTyping("From Brian Le's - Honey The Bunny Game\n\n")
+    slowTypingBlocked("From Brian Le's - Honey The Bunny Game\n\n")
     time.sleep(2)
     
-    slowTyping("So I'll just like to thank him for the inspiration that I got from his game\n\n\n", delay=0.05)
+    slowTypingBlocked("So I'll just like to thank him for the inspiration that I got from his game\n\n\n", delay=0.05)
     time.sleep(2.5)
 
-    slowTyping("If you wish to play the OG and his game...\n\n")
+    slowTypingBlocked("If you wish to play the OG and his game...\n\n")
     time.sleep(2.5)
 
-    slowTyping("You can just click the link as it appears or when it gets the link to it\n\n")
+    slowTypingBlocked("You can just click the link as it appears or when it gets the link to it\n\n")
     time.sleep(2.5)
     clear_screen()
 
-    slowTyping("Getting Link Now...\n")
+    slowTypingBlocked("Getting Link Now...\n")
     time.sleep(3.2)
 
-    slowTyping("Link Found...\n")
+    slowTypingBlocked("Link Found...\n")
     time.sleep(2.5)
 
-    slowTyping("Printing Link Now...\n")
+    slowTypingBlocked("Printing Link Now...\n")
     time.sleep(2.5)
 
     clearKeyboard()
