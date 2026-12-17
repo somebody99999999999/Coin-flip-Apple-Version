@@ -119,7 +119,7 @@ if choice == 'Start':
     clear_screen()
 
     # Player statistics - stats
-    coins = 0
+    coins =0
     total_flips = 0
     heads_count = 0
     tails_count = 0
