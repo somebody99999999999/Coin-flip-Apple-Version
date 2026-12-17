@@ -470,6 +470,7 @@ elif choice == 'Credits':
 
     startKeyboardBlock()
     clearKeyboard()
+    clear_screen()
     slowTypingBlocked("\nBut wait there's more...")
     time.sleep(3)
     clearKeyboard()
