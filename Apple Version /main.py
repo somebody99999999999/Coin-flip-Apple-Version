@@ -18,6 +18,34 @@ def clearKeyboard():
     if sys.stdin.isatty():
         termios.tcflush(sys.stdin.fileno(), termios.TCIFLUSH)
 
+keyboardSettings = None
+
+def startKeyboardBlock():
+    global keyboardSettings
+
+    if not sys.stdin.isatty():
+        return
+
+    fd = sys.stdin.fileno()
+
+    if keyboardSettings is None:
+        keyboardSettings= termios.tcgetattr(fd)
+
+    tty.setcbreak(fd)
+    settings = termios.tcgetattr(fd)
+    settings[3] &= ~(termios.ECHO | termios.ECHONL)
+    termios.tcsetattr(fd, termios.TCSANOW, settings)
+    termios.tcflush(fd, termios.TCIFLUSH)
+
+def stopKeyboardBlock():
+    global keyboardSettings
+
+    if keyboardSettings is not None:
+        fd = sys.stdin.fileno()
+        termios.tcflush(fd, termios.TCIFLUSH)
+        termios.tcsetattr(fd, termios.TCSADRAIN, keyboardSettings)
+        keyboardSettings = None
+
 
 # Displays text one character at a time.
 def slowTyping(text, delay=0.03):
@@ -419,6 +447,7 @@ if choice == 'Start':
 # ----------------------------------
 elif choice == 'Credits':
 
+    startKeyboardBlock()
     clearKeyboard()
     clear_screen()
     slowTypingBlocked("-----------\n", delay=0.05)
@@ -427,9 +456,11 @@ elif choice == 'Credits':
     slowTypingBlocked("\nDeveloper - Eduardo R.\n", delay=0.05)
     slowTypingBlocked("\nPast names - LUCKY STREAK\n\n", delay=0.05)
     time.sleep(3.0)
+    stopKeyboardBlock()
     clearKeyboard()
     clear_screen()
 
+    startKeyboardBlock()
     clearKeyboard()
     slowTypingBlocked("\nBut wait there's more...")
     time.sleep(3)
@@ -437,9 +468,9 @@ elif choice == 'Credits':
     clear_screen()
     clear_screen()
 
-    slowTypingBlocked("-----------\n", delay=0.05)
+    slowTyping("-----------\n", delay=0.05)
     slowTypingBlocked("  Credits", delay=0.1)
-    slowTypingBlocked("\n-----------\n", delay=0.05)
+    slowTyping("\n-----------\n", delay=0.05)
     clearKeyboard()
 
     slowTypingBlocked("\nI had gotten the inspiration for this project\n\n")
@@ -455,7 +486,9 @@ elif choice == 'Credits':
     time.sleep(2.5)
 
     slowTypingBlocked("\nJust press the enter or return button to do so\n")
+    stopKeyboardBlock()
     input("")
+    startKeyboardBlock()
     clear_screen()
 
     slowTypingBlocked("You can just click the link as it appears or when it gets the link to it\n\n")
@@ -474,3 +507,4 @@ elif choice == 'Credits':
 
     clearKeyboard()
     print("\nhttps://github.com/BrianSE-crtl/Cookie_Clicker\n")
+    stopKeyboardBlock()
