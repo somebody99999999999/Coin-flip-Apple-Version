@@ -490,18 +490,19 @@ elif choice == 'Credits':
     slowTypingBlocked("So I'll just like to thank him for the inspiration that I got from his game\n\n\n", delay=0.05)
     time.sleep(2.5)
     clear_screen()
+    clear_screen()
 
     slowTypingBlocked("\nIf you wish to play the OG and his game...\n\n")
     time.sleep(2.5)
 
-    slowTypingBlocked("\nJust press the enter or return button to do so\n")
+    slowTypingBlocked("\nJust press the enter or return button to do so\n\n")
     stopKeyboardBlock()
     input("")
     startKeyboardBlock()
     clear_screen()
 
     slowTypingBlocked("You can just click the link as it appears or when it gets the link to it\n\n")
-    time.sleep(2.75)
+    time.sleep(3.49)
     clear_screen()
 
     slowTypingBlocked("Getting Link Now...\n")
