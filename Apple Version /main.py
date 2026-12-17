@@ -496,6 +496,7 @@ elif choice == 'Credits':
     time.sleep(2.5)
 
     slowTypingBlocked("\nJust press the enter or return button to do so\n\n")
+    clear_screen()
     stopKeyboardBlock()
     input("")
     startKeyboardBlock()
