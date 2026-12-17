@@ -426,17 +426,21 @@ elif choice == 'Credits':
     slowTypingBlocked("\n-----------\n", delay=0.05)
     slowTypingBlocked("\nDeveloper - Eduardo R.\n", delay=0.05)
     slowTypingBlocked("\nPast names - LUCKY STREAK\n\n", delay=0.05)
-    time.sleep(3.5)
+    time.sleep(3.0)
+    clearKeyboard()
     clear_screen()
 
+    clearKeyboard()
     slowTypingBlocked("\nBut wait there's more...")
     time.sleep(3)
+    clearKeyboard()
     clear_screen()
     clear_screen()
 
     slowTypingBlocked("-----------\n", delay=0.05)
     slowTypingBlocked("  Credits", delay=0.1)
     slowTypingBlocked("\n-----------\n", delay=0.05)
+    clearKeyboard()
 
     slowTypingBlocked("\nI had gotten the inspiration for this project\n\n")
     time.sleep(2)
@@ -450,18 +454,23 @@ elif choice == 'Credits':
     slowTypingBlocked("If you wish to play the OG and his game...\n\n")
     time.sleep(2.5)
 
+    slowTypingBlocked("\nJust press the enter or return button to do so\n")
+    input("")
+    clear_screen()
+
     slowTypingBlocked("You can just click the link as it appears or when it gets the link to it\n\n")
-    time.sleep(2.5)
+    time.sleep(2.75)
     clear_screen()
 
     slowTypingBlocked("Getting Link Now...\n")
     time.sleep(3.2)
+    clear_screen()
 
     slowTypingBlocked("Link Found...\n")
     time.sleep(2.5)
 
-    slowTypingBlocked("Printing Link Now...\n")
+    slowTypingBlocked("\nPrinting Link Now...\n")
     time.sleep(2.5)
 
     clearKeyboard()
-    print("https://github.com/BrianSE-crtl/Cookie_Clicker\n")
+    print("\nhttps://github.com/BrianSE-crtl/Cookie_Clicker\n")
