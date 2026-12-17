@@ -18,8 +18,12 @@ def clearKeyboard():
     if sys.stdin.isatty():
         termios.tcflush(sys.stdin.fileno(), termios.TCIFLUSH)
 
+
+# Saves the terminal settings so they can be restored later.
 keyboardSettings = None
 
+
+# Blocks keyboard input from showing up during animations so the game don't break.
 def startKeyboardBlock():
     global keyboardSettings
 
@@ -31,12 +35,16 @@ def startKeyboardBlock():
     if keyboardSettings is None:
         keyboardSettings= termios.tcgetattr(fd)
 
+
+    # Turns off key display while keeping the animation/slowTyping or slowTypingBlocked when it is running.
     tty.setcbreak(fd)
     settings = termios.tcgetattr(fd)
     settings[3] &= ~(termios.ECHO | termios.ECHONL)
     termios.tcsetattr(fd, termios.TCSANOW, settings)
     termios.tcflush(fd, termios.TCIFLUSH)
 
+
+# Restores the terminals settings so keyboard input works normally again.
 def stopKeyboardBlock():
     global keyboardSettings
 
@@ -481,8 +489,9 @@ elif choice == 'Credits':
     
     slowTypingBlocked("So I'll just like to thank him for the inspiration that I got from his game\n\n\n", delay=0.05)
     time.sleep(2.5)
+    clear_screen()
 
-    slowTypingBlocked("If you wish to play the OG and his game...\n\n")
+    slowTypingBlocked("\nIf you wish to play the OG and his game...\n\n")
     time.sleep(2.5)
 
     slowTypingBlocked("\nJust press the enter or return button to do so\n")
