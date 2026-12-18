@@ -450,6 +450,9 @@ if choice == 'Start':
         else:
             # If they pick anything other then the vaild one to seven options this happens
             print("\nInvalid option!\nYou need to Choose from 1-7.")
+            if not command:
+             clearKeyboard()
+            continue
 
             time.sleep(2)
 
