@@ -156,6 +156,8 @@ while not firstchoice:
     slowTypingBlocked("           '-------'\n\n")
 
     clearKeyboard()
+    firstchoice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
+    continue
 
 clear_screen()
 # ==========================================
