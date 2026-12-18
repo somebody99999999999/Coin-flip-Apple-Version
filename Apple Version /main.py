@@ -506,7 +506,7 @@ elif firstchoice == 'Credits':
     clear_screen()
 
     slowTyping("-----------\n", delay=0.05)
-    slowTypingBlocked("  Credits", delay=0.1)
+    slowTypingBlocked("  Thanks", delay=0.1)
     slowTyping("\n-----------\n", delay=0.05)
     clearKeyboard()
 
