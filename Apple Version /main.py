@@ -143,8 +143,9 @@ firstchoice = input("\nType Start to begin the game or Credits to see them \n\n>
 
 while not firstchoice:
 
-    clearKeyboard()
     clear_screen()
+    clear_screen()
+    clearKeyboard()
     slowTypingBlocked("-------------------------------------\n", 0.02)
     slowTypingBlocked("       Coin Flip: Jackpot\n", 0.04)
     slowTypingBlocked("-------------------------------------\n", 0.02)
@@ -173,7 +174,7 @@ if firstchoice == 'Start':
     clear_screen()
 
     # Player statistics - stats
-    coins =0
+    coins = 0
     total_flips = 0
     heads_count = 0
     tails_count = 0
@@ -244,7 +245,7 @@ if firstchoice == 'Start':
             f" - Cost: {jackpot_cost} coins\n"
         )
         print("4. View Stats\n")
-        print("5. Prestige - Rebrith\n")
+        print("5. Prestige\n")
         print("6. Reset Game\n")
         print("7. Quit")
 
