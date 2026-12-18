@@ -232,6 +232,10 @@ if choice == 'Start':
 
         command = input("\nChoose an option\n> ").strip().lower()
 
+        if not command:
+            clearKeyboard()
+            continue
+
         # ----------------------------------
         #      OPTION 1: FLIP THE COIN
         # ----------------------------------
