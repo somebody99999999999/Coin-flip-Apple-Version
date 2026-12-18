@@ -139,14 +139,30 @@ slowTypingBlocked("           '-------'\n\n")
 
 
 clearKeyboard()
-choice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
-clear_screen()
+firstchoice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
 
+while not firstchoice:
+
+    clearKeyboard()
+    clear_screen()
+    slowTypingBlocked("-------------------------------------\n", 0.02)
+    slowTypingBlocked("       Coin Flip: Jackpot\n", 0.04)
+    slowTypingBlocked("-------------------------------------\n", 0.02)
+    slowTypingBlocked("           .-------.\n")
+    slowTypingBlocked("          /         \\\n")
+    slowTypingBlocked("         |  HEADS    |\n")
+    slowTypingBlocked("         |  or TAILS |\n")
+    slowTypingBlocked("          \\         /\n")
+    slowTypingBlocked("           '-------'\n\n")
+
+    clearKeyboard()
+
+clear_screen()
 # ==========================================
 #                PLAY GAME
 # ==========================================
 
-if choice == 'Start':
+if firstchoice == 'Start':
 
     clear_screen()
 
@@ -450,6 +466,8 @@ if choice == 'Start':
         else:
             # If they pick anything other then the vaild one to seven options this happens
             print("\nInvalid option!\nYou need to Choose from 1-7.")
+
+
             if not command:
              clearKeyboard()
             continue
@@ -460,7 +478,7 @@ if choice == 'Start':
 # ----------------------------------
 #            CREDITS
 # ----------------------------------
-elif choice == 'Credits':
+elif firstchoice == 'Credits':
 
     startKeyboardBlock()
     clearKeyboard()
